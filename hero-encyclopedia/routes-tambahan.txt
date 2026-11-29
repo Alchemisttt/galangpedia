@@ -1,0 +1,8 @@
+// ===== Tambahkan ke routes/web.php =====
+
+// (1) di bagian atas file, di bawah baris "use ..." yang sudah ada:
+use App\Http\Controllers\HeroController;
+
+// (2) di bagian bawah file:
+Route::get('/heroes', [HeroController::class, 'index'])->name('heroes.index');
+Route::get('/heroes/{id}', [HeroController::class, 'show'])->whereNumber('id')->name('heroes.show');
